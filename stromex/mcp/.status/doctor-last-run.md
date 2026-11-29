@@ -1,6 +1,6 @@
 # StromeX MCP — last run
 
-Ran: 2026-11-29T05:21:50Z
+Ran: 2026-11-29T14:58:12Z
 Doctor outcome: success
 GitHub write outcome: success
 Cloudflare write outcome: success
@@ -33,28 +33,28 @@ Credentials
   ✓ openai      OPENAI_API_KEY=env:edd5edfe3874
 
 Live checks (one authenticated read each)
-  ✓ cloudflare    487ms  1 account(s) visible
-  ✓ github        146ms  authenticated as ahmadsulaimiy1
-  ✓ neon          158ms  3 project(s) visible
-  ✓ vercel        179ms  1 project(s) in the first page
-  ✓ clerk         276ms  1 user(s)
-  ✓ resend         86ms  2 sending domain(s)
-  ✓ openai        676ms  103 model(s) visible; default gpt-5
+  ✓ cloudflare    311ms  1 account(s) visible
+  ✓ github        293ms  authenticated as ahmadsulaimiy1
+  ✓ neon          363ms  3 project(s) visible
+  ✓ vercel        176ms  1 project(s) in the first page
+  ✓ clerk         446ms  1 user(s)
+  ✓ resend        179ms  2 sending domain(s)
+  ✓ openai        716ms  103 model(s) visible; default gpt-5
 
 All configured providers answered.
 ```
 
 ## call github.variable.put
 ```
-{"ts":"2026-11-29T05:21:28.331Z","level":"info","msg":"server assembled","providers":["github"],"tools":37,"protectedOperations":"approval","readOnly":false,"spending":false}
+{"ts":"2026-11-29T14:57:48.177Z","level":"info","msg":"server assembled","providers":["github"],"tools":37,"protectedOperations":"approval","readOnly":false,"spending":false}
 {
   "tool": "github.variable.put",
   "provider": "github",
   "operation": "variable.put",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_2a52bc43c7bb4e729ba5",
-  "durationMs": 685,
+  "requestId": "req_a170db4e6eca47198a01",
+  "durationMs": 861,
   "ok": true,
   "summary": "Updated variable STROMEX_MCP_LAST_AUTONOMOUS_RUN",
   "data": {
@@ -73,8 +73,8 @@ All configured providers answered.
   "operation": "kv.namespace.list",
   "operationClass": "read",
   "dryRun": false,
-  "requestId": "req_cc9b1d0ff77246f79077",
-  "durationMs": 861,
+  "requestId": "req_1c4e542e657e4cc8926d",
+  "durationMs": 507,
   "ok": true,
   "summary": "1 KV namespaces",
   "data": {
@@ -98,8 +98,8 @@ Namespace stromex-mcp-proof already exists (f471971a426e4059ade21256c5aaad3f) fr
   "operation": "kv.value.put",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_7aad7497be7b476ab07d",
-  "durationMs": 524,
+  "requestId": "req_d76f1c0aa3b44f0d8fcf",
+  "durationMs": 508,
   "ok": true,
   "summary": "Wrote KV key last_autonomous_run",
   "auditSeq": 3
@@ -114,8 +114,8 @@ Namespace stromex-mcp-proof already exists (f471971a426e4059ade21256c5aaad3f) fr
   "operation": "branch.list",
   "operationClass": "read",
   "dryRun": false,
-  "requestId": "req_ab4e966342904eb4809d",
-  "durationMs": 190,
+  "requestId": "req_e9e0b655a9b440ea9397",
+  "durationMs": 246,
   "ok": true,
   "summary": "2 branches",
   "data": {
@@ -148,15 +148,15 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
 
 ## call vercel.env.set
 ```
-{"ts":"2026-11-29T05:21:31.768Z","level":"info","msg":"server assembled","providers":["vercel"],"tools":30,"protectedOperations":"approval","readOnly":false,"spending":false}
+{"ts":"2026-11-29T14:57:51.296Z","level":"info","msg":"server assembled","providers":["vercel"],"tools":30,"protectedOperations":"approval","readOnly":false,"spending":false}
 {
   "tool": "vercel.env.set",
   "provider": "vercel",
   "operation": "env.set",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_437017ddc07f459e9e16",
-  "durationMs": 235,
+  "requestId": "req_94ca88e8637f40a8ac80",
+  "durationMs": 184,
   "ok": true,
   "summary": "Set STROMEX_MCP_LAST_AUTONOMOUS_RUN on prj_42YG9LlfYzxjW0st9hN4h6k0ZHtv for preview",
   "data": {
@@ -167,7 +167,7 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
     "result": {
       "created": {
         "type": "encrypted",
-        "value": "eyJ2IjoidjIiLCJjIjoiTGtiZ285bWlxTVEvZUU4Z3BFYjVpWEwyN0lZaFhmckMzd3hDaUNtb3NwSEJGcUtkazZ3TER1czZqQlAvM2Z0WTFXM0xZd2RTbUhTUjhCcXBzN3VrNWZ2aS9YT1F0SGgrTThzLzNRWlI0WjhsaFhQeDdybGluYW9xSHNLZktpQUVlb01IYWc9PSIsImsiOlsxODQsMSwyLDMsMCwxMjAsMTA3LDExOSwxNTMsMjMsMjIzLDExNywxODMsMTIwLDU3LDE5NiwxMSwyOCwyNDksMTE5LDEwNCwyMTMsMTY5LDE2MSwxNDEsMTQyLDk5LDY1LDQ5LDIxMiwzMCwxOTksOTcsMjA0LDIxOCw3NywxMDUsMTc5LDEsNTYsMjA1LDEyNywyOSwyMDEsNzcsNTIsNjgsMTQ3LDE1MiwxNzksMjM2LDIxLDIyMiwxNzgsMjA5LDAsMCwwLDEyNiw0OCwxMjQsNiw5LDQyLDEzNCw3MiwxMzQsMjQ3LDEzLDEsNyw2LDE2MCwxMTEsNDgsMTA5LDIsMSwwLDQ4LDEwNCw2LDksNDIsMTM0LDcyLDEzNCwyNDcsMTMsMSw3LDEsNDgsMzAsNiw5LDk2LDEzNCw3MiwxLDEwMSwzLDQsMSw0Niw0OCwxNyw0LDEyLDE2NSwyNDgsMjI2LDQ4LDEwMSwyMzQsMTA3LDg3LDc4LDIwMiwzMywxMTQsMiwxLDE2LDEyOCw1OSw4NSwxMiw0MSw2OSwxNjcsNjIsMTQ4LDExMiw0Myw3OSw2OSwyNDQsMTA0LDM2LDE3OSw2MSwxMjcsMjE5LDY0LDMyLDg0LDIzMSw5NSwxNjksMTczLDE2NCwxNzcsMTgzLDE2MywxOTEsNSwxNzYsMTA0LDQyLDQzLDE5NSw1OSwxMjIsMjMsMTIyLDU4LDExNiwxMDcsMTMwLDIyNSwyNTMsODYsODYsMTM5LDc3LDEwNyw3LDEwNSwxLDE4LDk0LDExMywxNjIsMTg2XX0=",
+        "value": "eyJ2IjoidjIiLCJjIjoibnZiMHFSeU50VGRuQ3M1aWJ4b0h3VDNuTGp1UXNXZnFhSVI4Y04xeVNFbGxzZjRLSGUrVmxkbExWM2dudEFZVEdUWHQ1cVBIdGNNemF5SjU4M3htRnJXWHM0ZGVNZzdnRUJrZC9iUXBvak1WWnZmWFZKd09WUDFDZE16d1c3OGRlaEZiSlE9PSIsImsiOlsxODQsMSwyLDMsMCwxMjAsMTA3LDExOSwxNTMsMjMsMjIzLDExNywxODMsMTIwLDU3LDE5NiwxMSwyOCwyNDksMTE5LDEwNCwyMTMsMTY5LDE2MSwxNDEsMTQyLDk5LDY1LDQ5LDIxMiwzMCwxOTksOTcsMjA0LDIxOCw3NywxMDUsMTc5LDEsNTYsMjA1LDEyNywyOSwyMDEsNzcsNTIsNjgsMTQ3LDE1MiwxNzksMjM2LDIxLDIyMiwxNzgsMjA5LDAsMCwwLDEyNiw0OCwxMjQsNiw5LDQyLDEzNCw3MiwxMzQsMjQ3LDEzLDEsNyw2LDE2MCwxMTEsNDgsMTA5LDIsMSwwLDQ4LDEwNCw2LDksNDIsMTM0LDcyLDEzNCwyNDcsMTMsMSw3LDEsNDgsMzAsNiw5LDk2LDEzNCw3MiwxLDEwMSwzLDQsMSw0Niw0OCwxNyw0LDEyLDE2NSwyNDgsMjI2LDQ4LDEwMSwyMzQsMTA3LDg3LDc4LDIwMiwzMywxMTQsMiwxLDE2LDEyOCw1OSw4NSwxMiw0MSw2OSwxNjcsNjIsMTQ4LDExMiw0Myw3OSw2OSwyNDQsMTA0LDM2LDE3OSw2MSwxMjcsMjE5LDY0LDMyLDg0LDIzMSw5NSwxNjksMTczLDE2NCwxNzcsMTgzLDE2MywxOTEsNSwxNzYsMTA0LDQyLDQzLDE5NSw1OSwxMjIsMjMsMTIyLDU4LDExNiwxMDcsMTMwLDIyNSwyNTMsODYsODYsMTM5LDc3LDEwNyw3LDEwNSwxLDE4LDk0LDExMywxNjIsMTg2XX0=",
         "target": [
           "preview"
         ],
@@ -175,7 +175,7 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
         "id": "YL11dEFjlYIt2Jlh",
         "key": "STROMEX_MCP_LAST_AUTONOMOUS_RUN",
         "createdAt": 1789001960668,
-        "updatedAt": 1795929691913,
+        "updatedAt": 1795964271434,
         "createdBy": "TSBilVo4Aio3S07lQy6Mym3M",
         "updatedBy": "TSBilVo4Aio3S07lQy6Mym3M"
       },
@@ -188,19 +188,19 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
 
 ## call resend.email.send
 ```
-{"ts":"2026-11-29T05:21:32.283Z","level":"info","msg":"server assembled","providers":["resend"],"tools":24,"protectedOperations":"approval","readOnly":false,"spending":false}
+{"ts":"2026-11-29T14:57:51.707Z","level":"info","msg":"server assembled","providers":["resend"],"tools":24,"protectedOperations":"approval","readOnly":false,"spending":false}
 {
   "tool": "resend.email.send",
   "provider": "resend",
   "operation": "email.send",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_be7f0b05f88e4e0fa5b3",
-  "durationMs": 94,
+  "requestId": "req_5f0bc984a5b74d3abc46",
+  "durationMs": 178,
   "ok": true,
   "summary": "Sent \"StromeX MCP -- autonomous write proof\" to ahmadbinibrohim@gmail.com",
   "data": {
-    "id": "01a225c0-58c2-7a4a-b484-0a356b058e8c"
+    "id": "01a227cf-fccc-7e0a-9263-460e7533b40f"
   },
   "auditSeq": 6
 }
@@ -214,8 +214,8 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
   "operation": "invitation.list",
   "operationClass": "read",
   "dryRun": false,
-  "requestId": "req_95ac82fa6cf344009cac",
-  "durationMs": 131,
+  "requestId": "req_090b0f45bb2d41b29cb5",
+  "durationMs": 164,
   "ok": true,
   "summary": "Invitations",
   "data": [],
@@ -228,20 +228,20 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
   "operation": "invitation.create",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_36474010b21f45498c21",
-  "durationMs": 182,
+  "requestId": "req_dab3de152e4f4d018911",
+  "durationMs": 232,
   "ok": true,
   "summary": "Invited ahmadbinibrohim+stromexmcpproof@gmail.com",
   "data": {
     "object": "invitation",
-    "id": "inv_3MlegcVtrqNenRLGYFeuKlFhE3e",
+    "id": "inv_3Mmmm4Y2t51QfFPvFSqWatzdFyC",
     "email_address": "ahmadbinibrohim+stromexmcpproof@gmail.com",
     "public_metadata": {},
     "status": "pending",
-    "url": "https://clerk.worldwencollege.co.uk/v1/tickets/accept?ticket=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJlaXMiOjI1OTIwMDAsImV4cCI6MTc5ODUyMTY5MywiaWlkIjoiaW5zXzNIelZ2a0M1c09zdHU5SHRpOGQ4NXF5bmhhcCIsInNpZCI6Imludl8zTWxlZ2NWdHJxTmVuUkxHWUZldUtsRmhFM2UiLCJzdCI6Imludml0YXRpb24ifQ.GxRRwSCv1M1Gdscxvk0HYs1ZO3SkVPZiy89E2bypXhzgYaU5kfoMPTXCe1jhlLLej7GKAhMeKSqNgqxq77EsH-2JOEMm1bplVKzhvjSZqZ9GxhkYTWtgcfXVXntSOitGFe8Q2SOe_rUDuav-a4rQkvQ94vEPQjUcywLp-ogSprOQKHanLtLXTEz1klvyhJ65EoG6w663mDqVG2rzpOKr7kPEaOptohrTM6OGx0Dn2jraPyxmfh_UrytybeNHEmd2kI4lXCQAtqiquGkU5x2LimiaYHahbgn9v_CINVbWbtXUh1BuEQa6H-VlEIsE516UtEVE_IZDn12aB98nzRpgAQ",
-    "expires_at": 1798521693213,
-    "created_at": 1795929693215,
-    "updated_at": 1795929693215
+    "url": "https://clerk.worldwencollege.co.uk/v1/tickets/accept?ticket=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJlaXMiOjI1OTIwMDAsImV4cCI6MTc5ODU1NjI3MiwiaWlkIjoiaW5zXzNIelZ2a0M1c09zdHU5SHRpOGQ4NXF5bmhhcCIsInNpZCI6Imludl8zTW1tbTRZMnQ1MVFmRlB2RlNxV2F0emRGeUMiLCJzdCI6Imludml0YXRpb24ifQ.Gd6AMbWzSm37R7C-vm0l6KEvUDJsLPlbMGzxN7kKzbxrXuUbxmPlpYqxEHLdxOTNdUXPWIw-n2_YNvBx7EQGePxx3ZaUTke9YiPACEFTBitJxUiyHhAS6NNXSIqEAPEXs7dzUCuYOVxKxMU982gupTcrJstBxQ83bDmj52ueq4Us7Gp8usolPpg0YDZgzxJSDxh8IJLmOUuwI_FW8WNn-QPu3Nh6vzGdUQ640jIswBrp-wYonXaoc6ijE8yqAee8qYu6sHa1b1T36SV-BTEAj-C5xaUVuE_7OfYLG_mbjWNRo-G_Fz5k-x7Ll1BQCR_vZxKTdaB3nN9arnRHmoqDqQ",
+    "expires_at": 1798556272720,
+    "created_at": 1795964272723,
+    "updated_at": 1795964272723
   },
   "auditSeq": 8
 }
@@ -252,20 +252,20 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
   "operation": "invitation.revoke",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_8ce7fe8127da40e4a784",
-  "durationMs": 322,
+  "requestId": "req_0186ae08441f48e98983",
+  "durationMs": 191,
   "ok": true,
-  "summary": "Revoked invitation inv_3MlegcVtrqNenRLGYFeuKlFhE3e",
+  "summary": "Revoked invitation inv_3Mmmm4Y2t51QfFPvFSqWatzdFyC",
   "data": {
     "object": "invitation",
-    "id": "inv_3MlegcVtrqNenRLGYFeuKlFhE3e",
+    "id": "inv_3Mmmm4Y2t51QfFPvFSqWatzdFyC",
     "email_address": "ahmadbinibrohim+stromexmcpproof@gmail.com",
     "public_metadata": {},
     "revoked": true,
     "status": "revoked",
-    "expires_at": 1798521693213,
-    "created_at": 1795929693215,
-    "updated_at": 1795929693788
+    "expires_at": 1798556272720,
+    "created_at": 1795964272723,
+    "updated_at": 1795964273199
   },
   "auditSeq": 9
 }
@@ -273,32 +273,32 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
 
 ## call openai.validate.independent
 ```
-{"ts":"2026-11-29T05:21:34.262Z","level":"info","msg":"server assembled","providers":["openai"],"tools":30,"protectedOperations":"approval","readOnly":false,"spending":true}
+{"ts":"2026-11-29T14:57:53.531Z","level":"info","msg":"server assembled","providers":["openai"],"tools":30,"protectedOperations":"approval","readOnly":false,"spending":true}
 {
   "tool": "openai.validate.independent",
   "provider": "openai",
   "operation": "validate.independent",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_73e6faae5c914f6187ee",
-  "durationMs": 16159,
+  "requestId": "req_94f155f33fc545198f39",
+  "durationMs": 18598,
   "ok": true,
-  "summary": "Council — independent validation — gpt-5-2025-08-07, 1929 tokens, 0.019658 USD",
+  "summary": "Council — independent validation — gpt-5-2025-08-07, 2198 tokens, 0.022886 USD",
   "data": {
     "model": "gpt-5-2025-08-07",
-    "finding": "Priya Narayanan, Platform Security Architect\n\nVerdict: Not proven by the run alone.\n\nStrongest argument against it:\n- A GitHub Actions log can be made to “say” anything. Without independently verifiable side-effects and attestations, a single run log doesn’t prove the action was real (an actual OpenAI API write), autonomous (no human in the loop), policy-gated (a decision engine evaluated and enforced policy), or budget-capped (enforced ceiling, not just observed low spend). Specifically:\n  1. Real write: A step can echo a fake resource ID. You need external, independently retrievable evidence from OpenAI (e.g., a resource created that you can fetch later) and ideally a server-side receipt.\n  2. Autonomous/unattended: A workflow_dispatch or required-approval environment can hide human intervention. The run must show a non-interactive trigger (schedule/push), no required approvals, and no manual reruns.\n  3. Policy-gated: Saying “policy allowed” isn’t proof. You need signed/immutable PDP decision logs with full input and decision, including a counterfactual deny example or test, and proof the PEP enforced it.\n  4. Spending cap: “Stayed under” is not “cap enforced.” You need configuration of a cap and a demonstrable enforcement path that would have blocked at cap (with metering that can’t be spoofed by the client), plus evidence this request counted against the meter.\n\nWhat evidence would settle it:\n- Provenance and identity\n  - SLSA- or Sigstore-style build provenance/attestation for the workflow run, binding commit SHA, workflow YAML, runner identity, and secrets provenance (e.g., GitHub OIDC -> cloud KMS/Vault short-lived token for OpenAI).\n  - Runner attestation (GitHub-hosted ID or self-hosted with measured boot) to eliminate out-of-band help.\n- Real OpenAI write, externally verifiable\n  - The OpenAI operation type and object (e.g., Assistants file/vector store/batch/job) with returned IDs.\n  - A subsequent, separately authenticated fetch of that object from OpenAI (outside the CI context), proving it exists server-side and matches the run timestamp and payload hash.\n  - OpenAI usage/billing evidence for the request window (usage API or invoice line-item), or a signed server receipt if available.\n- Policy gating\n  - Immutable PDP decision logs (e.g., OPA/Conftest/Rego or Cedar) including:\n    - Full input (redacted secrets), rules evaluated, decision, and policy bundle version digest.\n    - Evidence the PEP enforced the decision (e.g., the client cannot call OpenAI except via a sidecar/gateway that requires allow decisions and is on an egress allowlist).\n  - A failing counterexample (policy denies a prohibited action) from the same pipeline to prove the gate isn’t decorative.\n- Unattended autonomy\n  - Trigger type is schedule/push; no environment protection rules requiring manual approval; “Require reviewers” off.\n  - No job was re-run manually; the run conclusion shows a single execution path.\n  - If inputs are fetched, show they’re machine-produced (e.g., cron + repo state), not supplied interactively.\n- Spending cap configuration and enforcement\n  - The cap definition (e.g., $X/day namespace cap) with source of truth and signature/digest.\n  - Independent metering tied to egress (proxy/gateway or usage API), with the run’s cost increment recorded.\n  - An enforcement log showing the current spend before and after the call, and the gating check that would hard-fail at or above the cap.\n  - Ideally a test run demonstrating a blocked call once the cap is reached.\n\nCorrected claim:\nThis run demonstrates a successful invocation of stromex-mcp in CI, but by itself it does not prove the action was autonomous, policy-gated, or executed under an enforced spending cap.",
+    "finding": "Arun Iyer — Principal Engineer, Trust & Integrations\n\nVerdict: Not proven by the run alone.\n\nStrongest argument against it:\nA green GitHub Actions run can be made to look “real” while still using mocks, bypassing policy checks, or relying on ad-hoc environment flags. “Autonomous,” “policy-gated,” “real OpenAI write,” and “inside its configured spending cap” are all claims that require independent, cross-system evidence. A single CI log does not, by itself, exclude:\n- Mocked or replayed OpenAI responses (fixtures, stubs, non-production base URLs).\n- A human nudge (manual_dispatch, required reviewers, or an approval step).\n- Policy gates being no-ops (policy code present but not actually enforced).\n- Budget/cap not actually enforced (no metered ledger, no blocking behavior).\n- “Write action” being only local I/O rather than an externally-auditable side effect.\n\nWhat evidence would settle it:\nProvide verifiable, cross-system artifacts that can be matched deterministically to the run:\n1) Real OpenAI call\n- Raw HTTP transcript or structured log with: https://api.openai.com base URL, model name, request timestamp, x-request-id, rate-limit headers, token usage, and 2xx status.\n- Matching entry from the OpenAI org usage/billing export for that timestamp and request ID (or a minimal redacted version that preserves IDs and costs).\n\n2) Autonomous, unattended execution\n- The exact workflow YAML showing the trigger (schedule/push), no manual approval gates, and permissions.\n- GitHub Actions run metadata proving no “review required” gate and no workflow_run with required checks tied to a human approval.\n\n3) Policy-gated\n- A policy evaluation log with: policy bundle SHA, rule package/version, input payload hash, decision trace, and allow/deny outcome.\n- Provenance of the policy bundle (commit SHA and build attestation) ensuring the evaluated policy matches the repo’s declared policy at that commit.\n\n4) Spending cap enforcement\n- The configured cap value, its source of truth (e.g., a signed config file with commit SHA or KMS-sealed secret), and the metering ledger for this run (estimated and actual cost).\n- The engine’s pre-commit cost check and post-call reconciliation, with remaining budget calculations.\n- Ideally, a negative test artifact: a separate run that is blocked when it would exceed the cap, with the refusal logged.\n\n5) External write side-effect\n- A receipt from the target system proving the write occurred: e.g., GitHub Issue/PR ID or commit SHA plus the target system’s audit log showing the actor (the bot’s PAT/OIDC principal) and timestamp matching the run.\n- If the target is a database or service, its server-side audit/event log entry with correlation ID linking back to the run.\n\n6) Tamper-evidence and provenance\n- Supply chain attestations (OIDC identity of the runner, SLSA-style provenance for the action image/binaries), and immutable storage of the above logs (e.g., artifact with transparency log hash).\n\nIf it does not hold — corrected claim:\nThis run demonstrates a successful stromex-mcp execution path in CI. However, without cross-verified OpenAI request IDs and billing entries, a demonstrated policy decision trace, budget enforcement evidence, and an external system’s audit record of the write, it does not, by itself, prove a real, autonomous, policy-gated OpenAI write occurred within the configured spending cap.\n\nWhat I tried to break:\n- Considered the possibility of mocked OpenAI endpoints and replayed fixtures.\n- Considered human-in-the-loop triggers or approvals hidden behind workflow_dispatch or required checks.\n- Considered policy code present but not active (no deny path demonstrated).\n- Considered budget “cap” as a soft log-only metric with no enforcement.\n- Considered “write” limited to local files or logs rather than an externally-auditable side effect.\n\nMake it provable with a single run by publishing: the workflow YAML; raw HTTP metadata including x-request-id; an OpenAI usage export row matching that ID; the policy trace with bundle SHA; the budget ledger with configured cap and remaining balance; and the target system’s audit record that includes the bot identity and correlating IDs.",
     "usage": {
       "inputTokens": 349,
-      "outputTokens": 1580,
-      "reasoningTokens": 704,
-      "totalTokens": 1929
+      "outputTokens": 1849,
+      "reasoningTokens": 896,
+      "totalTokens": 2198
     },
     "cost": {
-      "amount": 0.019658,
+      "amount": 0.022886,
       "currency": "USD",
       "basis": "configured rates: 2/12 per million input/output tokens"
     },
-    "requestId": "resp_08c94db6daf9e74e006b0bb65ee66087d1963ba9672ae19099"
+    "requestId": "resp_0c306a67fb1b81a0006b0c3d72388c87d0890ea5474a05cc79"
   },
   "warnings": [
     "This is a consultation, not a decision. Weigh it, explain the trade-off in your own words, and record what you adopt (SEB §32.4)."
