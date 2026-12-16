@@ -12,7 +12,7 @@
  * thing to redact and send; it is a thing to stop.
  */
 
-import { HttpClient, type FetchLike } from '../../core/http.js';
+import { HttpClient, type FetchLike, type HttpResponse } from '../../core/http.js';
 import { StromexError } from '../../core/errors.js';
 import type { Logger } from '../../core/logger.js';
 import type { SecretRef } from '../../core/secret.js';
@@ -83,6 +83,15 @@ interface ResponsesApiPayload {
   error?: { message?: string; type?: string; code?: string };
 }
 
+/**
+ * Changing the default model changes what each consultation costs, so the
+ * advice names both settings: under a spending policy the configured rates
+ * are what the cap is counted in (`SEB §26.6`), and rates left at the old
+ * model's prices would count every call wrongly.
+ */
+const DEFAULT_MODEL_REMEDIATION =
+  'Set OPENAI_MODEL to a current model that `openai.models.list` returns, and set OPENAI_PRICE_INPUT_PER_MTOK and OPENAI_PRICE_OUTPUT_PER_MTOK to that model\'s published rates in the same change.';
+
 export class OpenAiClient {
   readonly http: HttpClient;
   private readonly apiKey: SecretRef;
@@ -143,12 +152,17 @@ export class OpenAiClient {
 
     assertNothingSecretOutbound(body, request.operation);
 
-    const response = await this.http.request<ResponsesApiPayload>({
-      method: 'POST',
-      path: '/responses',
-      operation: request.operation,
-      body: { kind: 'json', value: body },
-    });
+    let response: HttpResponse<ResponsesApiPayload>;
+    try {
+      response = await this.http.request<ResponsesApiPayload>({
+        method: 'POST',
+        path: '/responses',
+        operation: request.operation,
+        body: { kind: 'json', value: body },
+      });
+    } catch (thrown) {
+      throw this.explainUnavailableModel(thrown, model, request.model === undefined);
+    }
 
     const payload = response.body;
     if (payload.error?.message) {
@@ -193,7 +207,59 @@ export class OpenAiClient {
     };
   }
 
-  /** Lists the models the key can see — the cheapest possible health probe. */
+  /**
+   * The health probe: lists the models the key can see, and confirms the
+   * default model is one of them.
+   *
+   * Listing alone is not enough. From 2026-12-12 every scheduled run
+   * reported OpenAI as healthy here ("94 model(s) visible; default gpt-5")
+   * while every real consultation failed, because OpenAI had retired the
+   * default model. A probe that passes while the next real call cannot
+   * succeed is the failure a health check exists to catch (`SEB §11.5`),
+   * so a default the key cannot see is reported here, before any call is
+   * made or any money is spent.
+   */
+  async verifyDefaultModel(): Promise<{ models: number; defaultModel: string }> {
+    const models = await this.listModels();
+    if (!models.some((entry) => entry.id === this.defaultModel)) {
+      throw new StromexError({
+        code: 'PRECONDITION_FAILED',
+        message: `The default model \`${this.defaultModel}\` is not among the ${models.length} model(s) this key can see. Every consultation that does not name a model will fail.`,
+        remediation: DEFAULT_MODEL_REMEDIATION,
+        provider: 'openai',
+        operation: 'model.verify',
+        retryable: false,
+      });
+    }
+    return { models: models.length, defaultModel: this.defaultModel };
+  }
+
+  /**
+   * OpenAI answers a retired or unknown model with `model_not_found`. The
+   * generic "resource does not exist" advice sends the operator to check
+   * the credential's account, which is the wrong place: the fix is the
+   * model name, and — for the default model — the rates that go with it.
+   */
+  private explainUnavailableModel(thrown: unknown, model: string, usedDefault: boolean): unknown {
+    if (!(thrown instanceof StromexError)) return thrown;
+    const code = (thrown.details as { error?: { code?: unknown } } | undefined)?.error?.code;
+    if (code !== 'model_not_found') return thrown;
+    return new StromexError({
+      code: thrown.code,
+      message: thrown.message,
+      remediation: usedDefault
+        ? DEFAULT_MODEL_REMEDIATION
+        : `The model \`${model}\` is not available to this key. Name a model that \`openai.models.list\` returns, or leave \`model\` unset to use the configured default.`,
+      provider: thrown.provider,
+      operation: thrown.operation,
+      httpStatus: thrown.httpStatus,
+      retryable: false,
+      details: thrown.details,
+      cause: thrown,
+    });
+  }
+
+  /** Lists the models the key can see. */
   async listModels(): Promise<Array<{ id: string; owned_by?: string }>> {
     const response = await this.http.request<{ data?: Array<{ id: string; owned_by?: string }> }>({
       method: 'GET',

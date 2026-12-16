@@ -268,3 +268,120 @@ describe('OpenAI connector', () => {
     }
   });
 });
+
+describe('OpenAI default model', () => {
+  const models = (...ids: string[]) => ({ object: 'list', data: ids.map((id) => ({ id, object: 'model', owned_by: 'openai' })) });
+
+  it('passes the health probe only when the default model is one the key can see', async () => {
+    const provider = scriptedProvider({
+      requireHeader: 'authorization',
+      routes: [{ method: 'GET', path: '/v1/models', body: models('gpt-5', 'gpt-4.1') }],
+    });
+    const client = new OpenAiClient({ apiKey: key(), fetchImpl: provider.fetch });
+
+    assert.deepEqual(await client.verifyDefaultModel(), { models: 2, defaultModel: 'gpt-5' });
+  });
+
+  it('FAILS the health probe when the default model has been retired, before any consultation is made', async () => {
+    // The 2026-12-12 case: the key still lists 94 models, so a list-only
+    // probe said "healthy", but the default was no longer one of them.
+    const provider = scriptedProvider({
+      requireHeader: 'authorization',
+      routes: [{ method: 'GET', path: '/v1/models', body: models('gpt-4.1', 'o4-mini') }],
+    });
+    const client = new OpenAiClient({ apiKey: key(), fetchImpl: provider.fetch });
+
+    await assert.rejects(client.verifyDefaultModel(), (thrown: unknown) => {
+      assert.ok(thrown instanceof StromexError);
+      assert.equal(thrown.code, 'PRECONDITION_FAILED');
+      assert.match(thrown.message, /`gpt-5` is not among the 2 model\(s\)/);
+      assert.match(thrown.remediation, /OPENAI_MODEL/);
+      assert.match(thrown.remediation, /OPENAI_PRICE_INPUT_PER_MTOK/, 'a new model needs its own rates, or the spending cap counts it wrongly');
+      return true;
+    });
+    assert.equal(provider.requests.length, 1, 'only the read was made');
+    assert.equal(provider.for('/v1/responses').length, 0, 'no consultation was attempted');
+  });
+
+  it('checks the configured OPENAI_MODEL rather than the built-in default', async () => {
+    const provider = scriptedProvider({
+      requireHeader: 'authorization',
+      routes: [{ method: 'GET', path: '/v1/models', body: models('gpt-4.1') }],
+    });
+    const client = new OpenAiClient({ apiKey: key(), model: 'gpt-4.1', fetchImpl: provider.fetch });
+
+    assert.deepEqual(await client.verifyDefaultModel(), { models: 1, defaultModel: 'gpt-4.1' });
+  });
+
+  it('points a retired DEFAULT model at OPENAI_MODEL and the rates, not at the account', async () => {
+    // The exact reply every scheduled run has received since 2026-12-12.
+    const provider = scriptedProvider({
+      requireHeader: 'authorization',
+      routes: [
+        {
+          method: 'POST',
+          path: '/v1/responses',
+          status: 404,
+          body: {
+            error: {
+              message: 'The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations',
+              type: 'invalid_request_error',
+              param: null,
+              code: 'model_not_found',
+            },
+          },
+        },
+      ],
+    });
+    const h = harness().withClient('openai', new OpenAiClient({ apiKey: key(), fetchImpl: provider.fetch }));
+    const envelope = await invokeTool(tool(openaiTools(), 'openai.validate.independent'), { subject: 'A claim.' }, h.context());
+
+    assert.equal(envelope.ok, false);
+    assert.equal(envelope.error!.code, 'PROVIDER_NOT_FOUND', 'the code is unchanged; only the advice is corrected');
+    assert.match(envelope.error!.message, /has been deprecated/, 'the provider\'s own words still reach the operator');
+    assert.match(envelope.error!.remediation, /OPENAI_MODEL/);
+    assert.match(envelope.error!.remediation, /OPENAI_PRICE_OUTPUT_PER_MTOK/);
+    assert.doesNotMatch(envelope.error!.remediation, /scoped to the right account/);
+    assert.equal(envelope.error!.retryable, false);
+  });
+
+  it('points a model named in the CALL at the model list, without touching the configured rates', async () => {
+    const provider = scriptedProvider({
+      requireHeader: 'authorization',
+      routes: [
+        {
+          method: 'POST',
+          path: '/v1/responses',
+          status: 404,
+          body: { error: { message: 'The model `gpt-nonexistent` does not exist.', type: 'invalid_request_error', code: 'model_not_found' } },
+        },
+      ],
+    });
+    const h = harness().withClient('openai', new OpenAiClient({ apiKey: key(), fetchImpl: provider.fetch }));
+    const envelope = await invokeTool(tool(openaiTools(), 'openai.review.ux'), { subject: 'A form.', model: 'gpt-nonexistent' }, h.context());
+
+    assert.equal(envelope.ok, false);
+    assert.match(envelope.error!.remediation, /`gpt-nonexistent` is not available/);
+    assert.match(envelope.error!.remediation, /openai\.models\.list/);
+    assert.doesNotMatch(envelope.error!.remediation, /OPENAI_PRICE/);
+  });
+
+  it('leaves every other 404 with its usual advice', async () => {
+    const provider = scriptedProvider({
+      requireHeader: 'authorization',
+      routes: [
+        {
+          method: 'POST',
+          path: '/v1/responses',
+          status: 404,
+          body: { error: { message: 'Not found.', type: 'invalid_request_error', code: 'not_found' } },
+        },
+      ],
+    });
+    const h = harness().withClient('openai', new OpenAiClient({ apiKey: key(), fetchImpl: provider.fetch }));
+    const envelope = await invokeTool(tool(openaiTools(), 'openai.validate.independent'), { subject: 'A claim.' }, h.context());
+
+    assert.equal(envelope.ok, false);
+    assert.doesNotMatch(envelope.error!.remediation, /OPENAI_MODEL/);
+  });
+});

@@ -158,8 +158,8 @@ export const HEALTH_PROBES: Record<ProviderName, (client: unknown) => Promise<{ 
     return { detail: `account ${account.email ?? '(unnamed)'}` };
   },
   openai: async (client) => {
-    const models = await (client as OpenAiClient).listModels();
-    return { detail: `${models.length} model(s) visible; default ${(client as OpenAiClient).model()}` };
+    const checked = await (client as OpenAiClient).verifyDefaultModel();
+    return { detail: `${checked.models} model(s) visible; default ${checked.defaultModel} is available` };
   },
 };
 

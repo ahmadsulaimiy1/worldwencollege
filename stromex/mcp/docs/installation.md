@@ -173,6 +173,15 @@ OPENAI_PRICE_CURRENCY=USD
 
 Set them to the rates on *your* plan — the values above are the published
 rates for one model as of 2026-08-18 and will drift.
+
+**The rates belong to the model, so they change together.** The council
+uses `OPENAI_MODEL`, or `gpt-5` when it is unset. When OpenAI retires that
+model, `doctor` and `stromex.health.check` now report OpenAI as failed
+("the default model … is not among the models this key can see") instead
+of healthy, and a consultation that fails on it says to set
+`OPENAI_MODEL` and both `OPENAI_PRICE_*` rates in the same change. Rates
+left at the old model's prices would count every call against the cap
+wrongly.
 | `STROMEX_MCP_HTTP` | `false` | **Inert.** The HTTP transport is not implemented — the config is built and never read. Setting this changes nothing (`docs/security.md §7`) |
 | `STROMEX_MCP_HTTP_HOST` | `127.0.0.1` | Loopback by default, deliberately |
 | `STROMEX_MCP_HTTP_PORT` | `8437` | |
