@@ -1,6 +1,6 @@
 # StromeX MCP — last run
 
-Ran: 2026-12-17T04:29:53Z
+Ran: 2026-12-17T12:17:17Z
 Doctor outcome: success
 GitHub write outcome: success
 Cloudflare write outcome: success
@@ -33,28 +33,28 @@ Credentials
   ✓ openai      OPENAI_API_KEY=env:edd5edfe3874
 
 Live checks (one authenticated read each)
-  ✓ cloudflare    323ms  1 account(s) visible
-  ✓ github        237ms  authenticated as ahmadsulaimiy1
-  ✓ neon          188ms  3 project(s) visible
-  ✓ vercel        229ms  1 project(s) in the first page
-  ✓ clerk         432ms  1 user(s)
-  ✓ resend        119ms  2 sending domain(s)
-  ✓ openai        816ms  94 model(s) visible; default gpt-5
+  ✓ cloudflare    445ms  1 account(s) visible
+  ✓ github        293ms  authenticated as ahmadsulaimiy1
+  ✓ neon          361ms  3 project(s) visible
+  ✓ vercel        171ms  1 project(s) in the first page
+  ✓ clerk         273ms  1 user(s)
+  ✓ resend        150ms  2 sending domain(s)
+  ✓ openai       1032ms  94 model(s) visible; default gpt-5
 
 All configured providers answered.
 ```
 
 ## call github.variable.put
 ```
-{"ts":"2026-12-17T04:29:47.179Z","level":"info","msg":"server assembled","providers":["github"],"tools":37,"protectedOperations":"approval","readOnly":false,"spending":false}
+{"ts":"2026-12-17T12:17:11.702Z","level":"info","msg":"server assembled","providers":["github"],"tools":37,"protectedOperations":"approval","readOnly":false,"spending":false}
 {
   "tool": "github.variable.put",
   "provider": "github",
   "operation": "variable.put",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_75ecf9d894b0494f8f02",
-  "durationMs": 430,
+  "requestId": "req_8f541a8cb59646cd97b9",
+  "durationMs": 412,
   "ok": true,
   "summary": "Updated variable STROMEX_MCP_LAST_AUTONOMOUS_RUN",
   "data": {
@@ -73,8 +73,8 @@ All configured providers answered.
   "operation": "kv.namespace.list",
   "operationClass": "read",
   "dryRun": false,
-  "requestId": "req_93e82e0c593349b2a36c",
-  "durationMs": 541,
+  "requestId": "req_e2316081ff35462e83c7",
+  "durationMs": 757,
   "ok": true,
   "summary": "1 KV namespaces",
   "data": {
@@ -98,8 +98,8 @@ Namespace stromex-mcp-proof already exists (f471971a426e4059ade21256c5aaad3f) fr
   "operation": "kv.value.put",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_1213a807d00346eb8d4d",
-  "durationMs": 503,
+  "requestId": "req_6db16bd4c4874fedb51f",
+  "durationMs": 525,
   "ok": true,
   "summary": "Wrote KV key last_autonomous_run",
   "auditSeq": 3
@@ -114,8 +114,8 @@ Namespace stromex-mcp-proof already exists (f471971a426e4059ade21256c5aaad3f) fr
   "operation": "branch.list",
   "operationClass": "read",
   "dryRun": false,
-  "requestId": "req_a0ea07e544bc46928c63",
-  "durationMs": 198,
+  "requestId": "req_bc0eaa676db949a78a20",
+  "durationMs": 229,
   "ok": true,
   "summary": "2 branches",
   "data": {
@@ -148,15 +148,15 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
 
 ## call vercel.env.set
 ```
-{"ts":"2026-12-17T04:29:49.971Z","level":"info","msg":"server assembled","providers":["vercel"],"tools":30,"protectedOperations":"approval","readOnly":false,"spending":false}
+{"ts":"2026-12-17T12:17:14.286Z","level":"info","msg":"server assembled","providers":["vercel"],"tools":30,"protectedOperations":"approval","readOnly":false,"spending":false}
 {
   "tool": "vercel.env.set",
   "provider": "vercel",
   "operation": "env.set",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_697ed16c172244189669",
-  "durationMs": 206,
+  "requestId": "req_ffce2c8bf9cc4115b6ad",
+  "durationMs": 183,
   "ok": true,
   "summary": "Set STROMEX_MCP_LAST_AUTONOMOUS_RUN on prj_42YG9LlfYzxjW0st9hN4h6k0ZHtv for preview",
   "data": {
@@ -167,7 +167,7 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
     "result": {
       "created": {
         "type": "encrypted",
-        "value": "eyJ2IjoidjIiLCJjIjoiK0sxZ2t5eFYvSy9aaDY0R0N2NlhOS0dudTlBNGM4RXkyN2FyZGFaVzc0cnJJc1ZQNU1zVVU2eEZiTXkwQ3VtekhZekN0UHJUenYyUjVjU0Jwb2tNVWJGcXAwYmN5ejRBRGFsTElvbTdKdGdxa1RoNVZ5TDlnVFlXVCt1NnZQdU1CK0J2dVE9PSIsImsiOlsxODQsMSwyLDMsMCwxMjAsMTA3LDExOSwxNTMsMjMsMjIzLDExNywxODMsMTIwLDU3LDE5NiwxMSwyOCwyNDksMTE5LDEwNCwyMTMsMTY5LDE2MSwxNDEsMTQyLDk5LDY1LDQ5LDIxMiwzMCwxOTksOTcsMjA0LDIxOCw3NywxMDUsMTc5LDEsMjE5LDExNiw0NSwxNjEsMTQsMTg3LDMsNTEsMzMsMTU4LDEwMSwxNTEsMTEwLDI0MCwxMTAsMTEyLDAsMCwwLDEyNiw0OCwxMjQsNiw5LDQyLDEzNCw3MiwxMzQsMjQ3LDEzLDEsNyw2LDE2MCwxMTEsNDgsMTA5LDIsMSwwLDQ4LDEwNCw2LDksNDIsMTM0LDcyLDEzNCwyNDcsMTMsMSw3LDEsNDgsMzAsNiw5LDk2LDEzNCw3MiwxLDEwMSwzLDQsMSw0Niw0OCwxNyw0LDEyLDk0LDE2MCwxMTAsMTc5LDE0MSwyMTcsMCwxMDUsNTAsNDMsMjE5LDE0NCwyLDEsMTYsMTI4LDU5LDIzMywyMSwxODEsMTI3LDE3MCwzNiwyNTUsMjA2LDEwNCwxNTUsMTEzLDE2MCwxNzUsMjksNTYsOTAsMTUsMjEwLDE3NCw3MSw1OSwxMTEsMTgsMjE0LDk2LDEwNSwyNDQsMjUwLDIyNCwxMDEsMTY5LDIyMywxNzUsMTgzLDE1NywzNywxODIsNTIsMTYyLDEyMCw2OSwxOTcsMjQ2LDIwMSwxMjIsMzQsMjE1LDgxLDEzNywxNSwxMTUsMTg4LDEsNTQsMjIzLDE3NywyNDksMTg4LDE0NV19",
+        "value": "eyJ2IjoidjIiLCJjIjoiZmZLSExTQlBhNEtsbjFXbXJWUXAzeHVTU1RXd2hHN1dSdkcrK3dmMEFoNzdHcXNIeXdYeEF1enJjK3AvTVZ2MEU3aGRPa29LbytYbUI2UGtjcTROSGFJaXZJV2lMQmRQZitJSXFLSHZxbk1zTGVLR0MzYURnTExvRnZKVlBhZHFocnhsYXc9PSIsImsiOlsxODQsMSwyLDMsMCwxMjAsMTA3LDExOSwxNTMsMjMsMjIzLDExNywxODMsMTIwLDU3LDE5NiwxMSwyOCwyNDksMTE5LDEwNCwyMTMsMTY5LDE2MSwxNDEsMTQyLDk5LDY1LDQ5LDIxMiwzMCwxOTksOTcsMjA0LDIxOCw3NywxMDUsMTc5LDEsMTMzLDE0LDIzMiwxMDYsNTMsNywxNzksOTIsMjMyLDEwNiwxOTIsOTQsMTIzLDIzMSwyMDksODcsMCwwLDAsMTI2LDQ4LDEyNCw2LDksNDIsMTM0LDcyLDEzNCwyNDcsMTMsMSw3LDYsMTYwLDExMSw0OCwxMDksMiwxLDAsNDgsMTA0LDYsOSw0MiwxMzQsNzIsMTM0LDI0NywxMywxLDcsMSw0OCwzMCw2LDksOTYsMTM0LDcyLDEsMTAxLDMsNCwxLDQ2LDQ4LDE3LDQsMTIsMjE0LDkwLDE3NiwyNTQsMzYsMjMxLDIwMSwxMTAsMTUxLDI3LDY3LDE3OCwyLDEsMTYsMTI4LDU5LDEwOSwxNDQsMjIsMTE5LDI4LDEyMywxNjUsMTQ5LDE0MSwxNDcsNDMsMTExLDEzNSwxNTgsNzEsODYsMTgsMjIsMTE0LDIwOCw5LDE2OCw0NiwyMTEsMTcwLDIxOCwzNiwxMzQsNzQsODQsMTI5LDIxMywxNzAsMzcsOCw0OSwxMTgsMTEzLDIwMywxMjIsNTAsMTgwLDQ0LDIyMiw4MSw1OCw0Nyw4LDk1LDE1OCw1Nyw1OSwxMjQsMjgsNjUsMTAwLDM1LDE4NCwxMzddfQ==",
         "target": [
           "preview"
         ],
@@ -175,7 +175,7 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
         "id": "YL11dEFjlYIt2Jlh",
         "key": "STROMEX_MCP_LAST_AUTONOMOUS_RUN",
         "createdAt": 1789001960668,
-        "updatedAt": 1797481790108,
+        "updatedAt": 1797509834393,
         "createdBy": "TSBilVo4Aio3S07lQy6Mym3M",
         "updatedBy": "TSBilVo4Aio3S07lQy6Mym3M"
       },
@@ -188,19 +188,19 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
 
 ## call resend.email.send
 ```
-{"ts":"2026-12-17T04:29:50.442Z","level":"info","msg":"server assembled","providers":["resend"],"tools":24,"protectedOperations":"approval","readOnly":false,"spending":false}
+{"ts":"2026-12-17T12:17:14.621Z","level":"info","msg":"server assembled","providers":["resend"],"tools":24,"protectedOperations":"approval","readOnly":false,"spending":false}
 {
   "tool": "resend.email.send",
   "provider": "resend",
   "operation": "email.send",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_1bb630488b23461f85cb",
-  "durationMs": 120,
+  "requestId": "req_2c7e9b3c223547269e14",
+  "durationMs": 183,
   "ok": true,
   "summary": "Sent \"StromeX MCP -- autonomous write proof\" to ahmadbinibrohim@gmail.com",
   "data": {
-    "id": "01a28243-7c3f-7195-9a53-a477c3fbeb27"
+    "id": "01a283ef-67ee-7048-9de6-86a40bf72727"
   },
   "auditSeq": 6
 }
@@ -214,8 +214,8 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
   "operation": "invitation.list",
   "operationClass": "read",
   "dryRun": false,
-  "requestId": "req_2dc3f2c95e6e4073b18d",
-  "durationMs": 154,
+  "requestId": "req_2b2f1cd6c348468aab9c",
+  "durationMs": 162,
   "ok": true,
   "summary": "Invitations",
   "data": [],
@@ -228,20 +228,20 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
   "operation": "invitation.create",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_821ed9e309974c668218",
-  "durationMs": 222,
+  "requestId": "req_260d702ec0b04550bee6",
+  "durationMs": 198,
   "ok": true,
   "summary": "Invited ahmadbinibrohim+stromexmcpproof@gmail.com",
   "data": {
     "object": "invitation",
-    "id": "inv_3NaOcbulXADLevZfwqLC7Ub6yK4",
+    "id": "inv_3NbJSlsmF25yKVJdlZ4vMYAUpbF",
     "email_address": "ahmadbinibrohim+stromexmcpproof@gmail.com",
     "public_metadata": {},
     "status": "pending",
-    "url": "https://clerk.worldwencollege.co.uk/v1/tickets/accept?ticket=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJlaXMiOjI1OTIwMDAsImV4cCI6MTgwMDA3Mzc5MSwiaWlkIjoiaW5zXzNIelZ2a0M1c09zdHU5SHRpOGQ4NXF5bmhhcCIsInNpZCI6Imludl8zTmFPY2J1bFhBRExldlpmd3FMQzdVYjZ5SzQiLCJzdCI6Imludml0YXRpb24ifQ.PR1s5rKA1ufKboxoFgcJyW3zKixnvbGG7y9AtYgZDgi1RmG4JNXiwputfZfnIGLC6Pb-3aSwD2NGl4V5UUpvJVmD-vd6S9w1X-oMsCNkORcy2je5L4JMsRJsfXpNAMyB8GAA3M5I_vEqYuWf0qdgQkq6ylzK-RLM1hlyi-lVD9Lw7YWBVMgeIq8SVf0pweTtt-pa7gU9Qjtju87SXGJTO1kBhMEyaLhxWCy11pP9UfPJJiRbqqdlycHrTo6fRdZyrIuHzef9rmTVj7CuSWOTeaar4oEDBVMQbgMAa_XkSyoV9edbUnzkVlJHlWrNwY7AH4fr4JXhcyeA3K6suWfMXQ",
-    "expires_at": 1800073791419,
-    "created_at": 1797481791420,
-    "updated_at": 1797481791420
+    "url": "https://clerk.worldwencollege.co.uk/v1/tickets/accept?ticket=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJlaXMiOjI1OTIwMDAsImV4cCI6MTgwMDEwMTgzNSwiaWlkIjoiaW5zXzNIelZ2a0M1c09zdHU5SHRpOGQ4NXF5bmhhcCIsInNpZCI6Imludl8zTmJKU2xzbUYyNXlLVkpkbFo0dk1ZQVVwYkYiLCJzdCI6Imludml0YXRpb24ifQ.Xh3YadQkwAW19xv6IVcUTgrIwIaLPCWIERDcJXUqRTV4iIur1RukkRSYUBOPaWVz7Oe1un4QllFyDpACVebhyr-_t-Z0a2DSyzwiaNZrwaI_Xqx_Y3Fr7LNKGXfedUu1uTEPnZGf7SzLNZ5_GVBXG_Gf9WbU_YESj-yxQrmWmClmeksIefmz6IW7QDyHOVdEgxKcPHxCWtBP1gacPO0Xh_zVcQd5XyQkomBLHGrxesinJY_NlBhzgiPuTrpzFjrwXfPboUOoQfS9ltNn2pWQrlHGmxDrykXCQDvQZSHAUrzqJ6eisFlQ0Rerx2JAg_Ju7uX_2uOWLWtmj5gq-cLGdw",
+    "expires_at": 1800101835441,
+    "created_at": 1797509835442,
+    "updated_at": 1797509835442
   },
   "auditSeq": 8
 }
@@ -252,20 +252,20 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
   "operation": "invitation.revoke",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_7f994e1bcc554df7a48a",
-  "durationMs": 173,
+  "requestId": "req_0495741de726417e9127",
+  "durationMs": 187,
   "ok": true,
-  "summary": "Revoked invitation inv_3NaOcbulXADLevZfwqLC7Ub6yK4",
+  "summary": "Revoked invitation inv_3NbJSlsmF25yKVJdlZ4vMYAUpbF",
   "data": {
     "object": "invitation",
-    "id": "inv_3NaOcbulXADLevZfwqLC7Ub6yK4",
+    "id": "inv_3NbJSlsmF25yKVJdlZ4vMYAUpbF",
     "email_address": "ahmadbinibrohim+stromexmcpproof@gmail.com",
     "public_metadata": {},
     "revoked": true,
     "status": "revoked",
-    "expires_at": 1800073791419,
-    "created_at": 1797481791420,
-    "updated_at": 1797481791921
+    "expires_at": 1800101835441,
+    "created_at": 1797509835442,
+    "updated_at": 1797509835826
   },
   "auditSeq": 9
 }
@@ -273,16 +273,16 @@ Branch stromex-mcp-proof already exists (br-cool-rice-zat7ruen) from an earlier 
 
 ## call openai.validate.independent
 ```
-{"ts":"2026-12-17T04:29:52.266Z","level":"info","msg":"server assembled","providers":["openai"],"tools":30,"protectedOperations":"approval","readOnly":false,"spending":true}
-{"ts":"2026-12-17T04:29:53.844Z","level":"error","msg":"tool failed","tool":"openai.validate.independent","code":"PROVIDER_NOT_FOUND","resource":"openai.validate.independent"}
+{"ts":"2026-12-17T12:17:16.055Z","level":"info","msg":"server assembled","providers":["openai"],"tools":30,"protectedOperations":"approval","readOnly":false,"spending":true}
+{"ts":"2026-12-17T12:17:17.207Z","level":"error","msg":"tool failed","tool":"openai.validate.independent","code":"PROVIDER_NOT_FOUND","resource":"openai.validate.independent"}
 {
   "tool": "openai.validate.independent",
   "provider": "openai",
   "operation": "validate.independent",
   "operationClass": "write",
   "dryRun": false,
-  "requestId": "req_853d4221c7964904bc79",
-  "durationMs": 1577,
+  "requestId": "req_608a450639314219a393",
+  "durationMs": 1151,
   "ok": false,
   "summary": "openai.validate.independent failed: openai validate.independent failed with HTTP 404: invalid_request_error: model_not_found: The model `gpt-5` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations",
   "error": {
